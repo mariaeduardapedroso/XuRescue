@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <meta name="theme-color" content="#FF69B4">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="xuRescue">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+    <title>xuRescue</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="screen-login" class="screen active">
+        <div class="particles" id="login-particles"></div>
+        <div class="login-container">
+            <div class="logo">
+                <div class="crown">👑</div>
+                <h1 class="game-title">xu<span>Rescue</span></h1>
+                <p class="subtitle">Salve a princesa!</p>
+            </div>
+            <div class="pin-input-container">
+                <div class="lock-icon">🔒</div>
+                <div class="pin-dots">
+                    <div class="pin-dot" data-index="0"></div>
+                    <div class="pin-dot" data-index="1"></div>
+                    <div class="pin-dot" data-index="2"></div>
+                    <div class="pin-dot" data-index="3"></div>
+                </div>
+                <div class="numpad">
+                    <button class="num-btn" data-num="1">1</button>
+                    <button class="num-btn" data-num="2">2</button>
+                    <button class="num-btn" data-num="3">3</button>
+                    <button class="num-btn" data-num="4">4</button>
+                    <button class="num-btn" data-num="5">5</button>
+                    <button class="num-btn" data-num="6">6</button>
+                    <button class="num-btn" data-num="7">7</button>
+                    <button class="num-btn" data-num="8">8</button>
+                    <button class="num-btn" data-num="9">9</button>
+                    <button class="num-btn" data-num=""></button>
+                    <button class="num-btn" data-num="0">0</button>
+                    <button class="num-btn num-del" data-num="del">⌫</button>
+                </div>
+                <p class="pin-error" id="pin-error"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Map Screen -->
+    <div id="screen-map" class="screen">
+        <div class="map-header">
+            <div class="map-progress">
+                <span id="map-progress-text">Fase 1/200</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="map-progress-fill"></div>
+                </div>
+            </div>
+            <button class="btn-logout" id="btn-logout">🚪</button>
+        </div>
+        <div class="map-scroll" id="map-scroll">
+            <div class="map-path" id="map-path"></div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="screen-game" class="screen">
+        <div class="game-header">
+            <button class="btn-back" id="btn-back-game">←</button>
+            <div class="game-info">
+                <span id="game-level-num">Fase 1</span>
+                <span id="game-level-type"></span>
+            </div>
+            <div class="game-stats" id="game-stats"></div>
+        </div>
+        <canvas id="game-canvas"></canvas>
+        <div id="rescue-crate-panel"></div>
+        <div id="game-ui-overlay"></div>
+    </div>
+
+    <!-- Win Screen -->
+    <div id="screen-win" class="screen">
+        <div class="win-container">
+            <div class="princess-saved">
+                <div class="princess-avatar-win">
+                    <img src="assets/IMG_6546.JPG" alt="Princesa" class="princess-photo">
+                </div>
+                <div class="crown-win">👑</div>
+            </div>
+            <h2 class="win-title">Princesa Salva!</h2>
+            <div class="win-hearts" id="win-hearts"></div>
+            <button class="btn-primary" id="btn-next-level">Proxima Fase →</button>
+            <button class="btn-secondary" id="btn-replay">Jogar Novamente</button>
+            <button class="btn-secondary" id="btn-back-map">Voltar ao Mapa</button>
+        </div>
+        <div class="win-particles" id="win-particles"></div>
+    </div>
+
+    <!-- Lose Screen -->
+    <div id="screen-lose" class="screen">
+        <div class="lose-container">
+            <div class="princess-sad">
+                <div class="princess-avatar-lose">
+                    <img src="assets/IMG_6546.JPG" alt="Princesa" class="princess-photo">
+                </div>
+                <div class="sad-emoji">😢</div>
+            </div>
+            <h2 class="lose-title">Quase lá!</h2>
+            <p class="lose-msg">A princesa ainda precisa de você!</p>
+            <button class="btn-primary" id="btn-retry">Tentar Novamente 💪</button>
+            <button class="btn-secondary" id="btn-lose-map">Voltar ao Mapa</button>
+        </div>
+    </div>
+
+    <!-- Final Message Screen -->
+    <div id="screen-final" class="screen">
+        <div class="final-container">
+            <div class="fireworks" id="fireworks"></div>
+            <div class="princess-avatar-final">
+                <img src="assets/IMG_6546.JPG" alt="Princesa" class="princess-photo">
+            </div>
+            <div class="crown-final">👑</div>
+            <h2 class="final-title">Parabéns!</h2>
+            <p class="final-message">você me salva todos os dias minutos e segundos te amo meu amor</p>
+            <div class="final-hearts">💖💖💖</div>
+            <button class="btn-primary" id="btn-final-map">Voltar ao Mapa 🗺️</button>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/levelgen.js"></script>
+    <script src="js/login.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/rescue.js"></script>
+    <script src="js/match3.js"></script>
+    <script src="js/shoot.js"></script>
+    <script src="js/puzzle.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

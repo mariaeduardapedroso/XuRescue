@@ -1,0 +1,22 @@
+{
+    "name": "xuRescue - Salve a Princesa",
+    "short_name": "xuRescue",
+    "description": "Salve a princesa em 200 fases!",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#2D0A1F",
+    "theme_color": "#FF69B4",
+    "icons": [
+        {
+            "src": "assets/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "assets/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
